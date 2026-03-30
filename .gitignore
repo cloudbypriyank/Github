@@ -1,0 +1,24 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environments
+.env
+.venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Project specific
+.idea/
+.vscode/
+*.swp
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
