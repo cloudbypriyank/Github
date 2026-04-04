@@ -56,3 +56,35 @@ class GitService:
                 detail=f"GitHub API error: {response.text}"
             )
         return response.json()
+
+    def create_repository(self, name: str, description: str = "", private: bool = False):
+        url = f"{self.base_url}/user/repos"
+        payload = {"name": name, "description": description, "private": private, "auto_init": True}
+        response = requests.post(url, headers=self.headers, json=payload)
+        
+        if response.status_code != 201:
+            raise HTTPException(
+                status_code=response.status_code,
+                detail=f"GitHub API error creating repo: {response.text}"
+            )
+        return response.json()
+
+    def create_or_update_file(self, username: str, repo: str, path: str, message: str, content: str, sha: str = None):
+        import base64
+        url = f"{self.base_url}/repos/{username}/{repo}/contents/{path}"
+        
+        content_b64 = base64.b64encode(content.encode()).decode()
+        payload = {
+            "message": message,
+            "content": content_b64
+        }
+        if sha:
+            payload["sha"] = sha
+
+        response = requests.put(url, headers=self.headers, json=payload)
+        if response.status_code not in (200, 201):
+            raise HTTPException(
+                status_code=response.status_code,
+                detail=f"GitHub API error committing file: {response.text}"
+            )
+        return response.json()
