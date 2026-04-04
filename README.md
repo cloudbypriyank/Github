@@ -3,6 +3,7 @@
 A production-ready FastAPI application that integrates with the GitHub API to manage users, issues, and pull requests.
 
 ## ✨ Features
+- **AI GitHub Workflow**: Automatically scaffold repos, generate code, debug, and commit via an AI-orchestrated pipeline.
 - **User Discovery**: Fetch GitHub profile details.
 - **Issue Management**: Create new issues in repositories.
 - **Pull Request Creation**: Automate PR generation between branches.
@@ -49,6 +50,10 @@ Start the development server with Uvicorn:
 ```bash
 uvicorn app.main:app --reload
 ```
+Alternatively, run it as a standalone script:
+```bash
+python app/main.py
+```
 The API will be available at `http://127.0.0.1:8000`.
 
 ## 📖 API Documentation
@@ -60,3 +65,4 @@ Once the server is running, visit:
 - `GET /user/{username}`: Fetch user information.
 - `POST /user/{username}/repo/{repo}/issue`: Create a new issue.
 - `POST /user/{username}/repo/{repo}/pull`: Create a new pull request.
+- `POST /ai-workflow`: End-to-end AI automation flow for dynamic repository generation and code pushing.
